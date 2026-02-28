@@ -1,0 +1,14 @@
+requests
+beautifulsoup4
+selenium
+pandas
+numpy
+scikit-learn
+xgboost
+matplotlib
+seaborn
+geopy
+folium
+flask
+flask-cors
+joblib
