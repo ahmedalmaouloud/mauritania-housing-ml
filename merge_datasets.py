@@ -70,7 +70,15 @@ def standardize_columns(df, source_name):
     for col in standard_columns:
         if col not in standardized.columns:
             standardized[col] = None
-    
+
+    if 'prix' in standardized.columns:
+        standardized['prix'] = pd.to_numeric(standardized['prix'], errors='coerce').astype(float)
+
+        if 'devise' in standardized.columns:
+            mro_mask = standardized['devise'].astype(str).str.upper() == 'MRO'
+            standardized.loc[mro_mask, 'prix'] = standardized.loc[mro_mask, 'prix'] / 10
+            standardized.loc[mro_mask, 'devise'] = 'MRU'
+
     return standardized[standard_columns]
 
 def merge_all_datasets():
